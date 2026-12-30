@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0a252d);
+  --tint: light-dark(#fbe3d8, #12363f);
+  --ink: light-dark(#0c2b33, #f3ece8);
+  --quiet: light-dark(#48626a, #a9c0c4);
+  --rule: light-dark(#0c2b33, #4d7a83);
+  --accent: light-dark(#b23a28, #ff9d88);
+  --night: #0f3d49;
+  --lamp: #ffe08a;
+}
+
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 'Overpass Variable', Overpass, 'Segoe UI', sans-serif;
+  overflow-wrap: break-word;
+}
+.wrap { width: min(1160px, 100% - clamp(32px, 10vw, 120px)); margin-inline: auto; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; margin-bottom: 32px; }
+h3 { font-size: 22px; font-weight: 700; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.hero :focus-visible, footer :focus-visible { outline-color: var(--lamp); }
+.quiet { color: var(--quiet); }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 2; padding: 12px; background: var(--bg); }
+.draft { background: var(--lamp); color: #0c2b33; padding: 8px 16px; text-align: center; font-size: 15px; }
+
+/* Hero: the sky is a CSS gradient, and the drawing is on top of it. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(600px, 48vw, 860px);
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(#0f3d49, #1f5863 52%, #b0747b 84%, #f0b39b);
+}
+.hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+nav, .intro { position: relative; z-index: 1; }
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 16px; }
+nav div { display: flex; flex-wrap: wrap; gap: 0 24px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.home { font-weight: 700; }
+.intro { padding-top: clamp(32px, 6vw, 88px); }
+.intro > * { max-width: 520px; }
+.intro h1 { max-width: 640px; }
+h1 { font-size: clamp(40px, 5.4vw, 72px); font-weight: 800; }
+.role { font-size: clamp(21px, 2.2vw, 27px); line-height: 1.3; margin: 12px 0 16px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 24px; }
+.actions a { display: inline-flex; align-items: center; min-height: 44px; }
+.actions .button { padding: 4px 22px 0; background: var(--lamp); color: #0c2b33; font-weight: 700; text-decoration: none; border-radius: 4px; }
+.actions .button:hover { background: #fff; }
+
+section { padding-block: clamp(56px, 8vw, 104px); }
+.job { display: grid; grid-template-columns: 1fr 2fr; gap: 16px 48px; padding-block: 28px; border-top: 2px solid var(--rule); }
+.job ul { align-content: start; padding-left: 20px; display: grid; gap: 10px; max-width: 65ch; }
+.job li::marker { color: var(--accent); }
+
+.tint { background: var(--tint); }
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; }
+.projects article { display: grid; gap: 12px; align-content: start; }
+
+dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+dl div { padding-block: 18px; border-top: 1px solid var(--rule); }
+dt { color: var(--quiet); }
+dd { font-size: 21px; font-weight: 600; line-height: 1.35; }
+
+.education { padding-top: 0; }
+
+footer { background: var(--night); color: #fff; padding-block: clamp(56px, 8vw, 96px); }
+footer h2 { margin-bottom: 16px; }
+.mail { display: inline-block; font-size: clamp(22px, 4vw, 40px); font-weight: 700; color: var(--lamp); margin-bottom: 16px; max-width: 100%; }
+
+@media (max-width: 1000px) {
+  .hero svg { position: static; height: clamp(300px, 54vw, 480px); margin-top: 24px; }
+  .hero { min-height: 0; }
+  .projects { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .job, dl { grid-template-columns: 1fr; }
+  nav div { gap: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

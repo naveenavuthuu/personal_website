@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import NightScene from '../components/NightScene.astro';
+import { profile as p, isDraft } from '../data/profile';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const links = [
+  { label: 'GitHub', href: p.github },
+  { label: 'LinkedIn', href: p.linkedin },
+  { label: 'Resume (PDF)', href: p.resume && base + p.resume },
+].filter((l) => l.href);
+---
+<Base title={`${p.name}, ${p.role}`} description={p.intro}>
+  {isDraft && <p class="draft">Draft: text in [square brackets] is a placeholder. Edit src/data/profile.ts.</p>}
+  <header class="hero">
+    <nav class="wrap" aria-label="Main">
+      <a class="home" href={base}>{p.name}</a>
+      <div>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <div class="wrap intro">
+      <h1>{p.name}</h1>
+      <p class="role">{p.role}</p>
+      <p>{p.intro}</p>
+      <p class="actions">
+        {p.email && <a class="button" href={`mailto:${p.email}`}>Send an email</a>}
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </p>
+    </div>
+    <NightScene />
+  </header>
+
+  <main id="main">
+    <section id="experience" class="wrap">
+      <h2>Experience</h2>
+      {p.experience.map((job) => (
+        <article class="job">
+          <div>
+            <h3>{job.role}</h3>
+            <p>{job.company}</p>
+            <p class="quiet">{job.period}</p>
+          </div>
+          <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
+        </article>
+      ))}
+    </section>
+
+    <section id="projects" class="tint">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <div class="projects">
+          {p.projects.map((project) => (
+            <article>
+              <h3>{project.link ? <a href={project.link}>{project.name}</a> : project.name}</h3>
+              <p><strong>{project.problem}</strong></p>
+              <p>{project.work}</p>
+              <p class="quiet">{project.tools.join(', ')}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap">
+      <h2>Skills</h2>
+      <dl>
+        {p.skills.map((skill) => (
+          <div><dt>{skill.area}</dt><dd>{skill.tools.join(', ')}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="education" class="wrap education">
+      <h2>Education</h2>
+      <article class="job">
+        <div>
+          <h3>{p.education.school}</h3>
+          <p class="quiet">{p.education.period}</p>
+        </div>
+        <p>{p.education.degree}, {p.education.grade}</p>
+      </article>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      {p.email && <a class="mail" href={`mailto:${p.email}`}>{p.email}</a>}
+      {[p.location, p.availability].filter(Boolean).map((text) => <p>{text}</p>)}
+      <p class="actions">{links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+    </div>
+  </footer>
+</Base>
